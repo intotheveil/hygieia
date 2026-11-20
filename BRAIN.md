@@ -5,7 +5,7 @@
 > intent; rewritten 2026-10-06 to the P1–P6 state (P1/P2 review item 1). Genuine unknowns are
 > marked **❓ needs human input**.
 
-**Last updated:** 2026-10-12 by the lead (Claude Code, Opus 5.5) — women features LIVE: `/women` hub, recipe nutrient filters
+**Last updated:** 2026-11-20 (app icons = Hygieia head crest, `1e67b0a`) · prev: 2026-10-12 by the lead (Claude Code, Opus 5.5) — women features LIVE: `/women` hub, recipe nutrient filters
 (`?nutrient=`), workout tracks + women's strength track (0013), aad link fix (0012); ledger 28/28, 150 exercises, 69 templates.
 **Status:** LIVE in configured mode at https://intotheveil.github.io/hygieia/ — `main` `bf3660f` (CI run 37488871183 green + deployed; Tasks Advisor live). P1–P6 claimed;
 P7 skincare + nails QA VALIDATED + REVIEW PASS, content live and ALL approved; P8 profile (entries, goals, achievements, saved items) +
@@ -439,6 +439,13 @@ table (14)` is right; P1.QA.2's `(13)` is the typo.
 - **`page.route('**/sw.js', r => r.abort())` does NOT block a service worker in Playwright/Chromium (2026-10-06, review fix 2).** The SW script is fetched outside page interception, so that sabotage stays GREEN and proves nothing. The only valid "no SW" sabotage is `test.use({ serviceWorkers: 'block' })` — then the offline spec fails at step 1 (no controller), as it should. Treat any earlier "blocked sw.js → test went red" claim with suspicion unless it says how.
 
 ## 6. CHANGELOG (append-only — what happened, newest first)
+
+### 2026-11-20 — App icons are the Hygieia head crest (`1e67b0a`, from Zeus HQ session)
+
+- Operator asked for the product's gold-ring head (the crest in Zeus HQ and on adeonanalytics.com /all-products) as the app icon. Cut from the operator's poster with the same crop as zeus-hq `scripts/gen-product-logos.mjs`.
+- `public/icons/` pwa-192/512 (ringed head), maskable-512 + apple-touch-icon-180 (full-bleed), new favicon-32; `index.html` favicon link → `/hygieia/icons/favicon-32.png`. `npm run icons` is now a no-op that says so (it used to rasterise `icon.svg` over these). `favicon.svg` kept: smoke-live probes it. check:pwa OK.
+- Done in a separate worktree off origin/main; only these files committed. Build green.
+- **Gotcha:** the icon PNGs are committed art, not generated; to change them, re-cut from the poster (zeus-hq crop), don't regenerate from an SVG.
 
 ### 2026-10-12 — women features: hub, nutrient filters, strength track (lead, Opus 5.5)
 
