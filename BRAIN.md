@@ -142,6 +142,8 @@ pending|approved|rejected` stamped by `stamp_review()` BEFORE UPDATE · per-user
   per-theme hero set in `public/brand/hero-<theme>*` picked by `src/App.tsx`; a11y matrix has a theme axis (home + recipes × 4).
   Adding a theme = one CSS block + one `THEME_COLOR` entry + one dictionary row + one hero set (`npm run brand`).
 
+- **Local model available (2026-12-23): `muse-glimmer-1.5:30b-q4_K`** (Meta, text + images + tools) in Ollama on the Windows desktop (Pythia, `http://127.0.0.1:11434`). For bulk, offline or first-draft work; cloud Claude stays the default. Use `num_ctx` 8192. Meta's usage policy forbids military, weapons and nuclear uses and operating critical infrastructure. Limits and how to call it: `D:\local-ai\BRAIN.md` §3.
+
 ## 3. CURRENT STATE (what's true RIGHT NOW — the thing a resuming session reads)
 
 - **STATE 2026-10-12 — WOMEN FEATURES LIVE:** (1) `/women` hub (`src/women/`, route feature `womenCopy`, nav `nav.women`): strength,
